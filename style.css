@@ -1,0 +1,654 @@
+
+/* =========================
+   1. GOOGLE FONT
+========================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* =========================
+   2. ROOT VARIABLES
+========================= */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+
+    --income: #10b981;
+    --expense: #ef4444;
+
+    --background: #f4f6ff;
+    --surface: rgba(255, 255, 255, 0.85);
+
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: rgba(148, 163, 184, 0.2);
+
+    --shadow: 0 10px 35px rgba(31, 41, 55, 0.08);
+    --radius: 20px;
+
+    --transition: all 0.3s ease;
+}
+
+
+/* =========================
+   3. RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at top left, #e0e7ff, transparent 35%),
+        var(--background);
+
+    color: var(--text);
+    min-height: 100vh;
+    padding: 35px;
+
+    transition: var(--transition);
+}
+
+
+/* =========================
+   4. HEADER
+========================= */
+
+header {
+    max-width: 1250px;
+    margin: 0 auto 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 30px;
+
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    animation: slideDown 0.7s ease;
+}
+
+header h1 {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 800;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+header button {
+    padding: 12px 20px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color: white;
+    border: none;
+    border-radius: 12px;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+header button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+}
+
+
+/* =========================
+   5. MAIN CONTAINER
+========================= */
+
+main {
+    max-width: 1250px;
+    margin: auto;
+}
+
+
+/* =========================
+   6. SUMMARY CARDS
+========================= */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    margin-bottom: 35px;
+}
+
+.card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 32px;
+
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+
+    transition: var(--transition);
+
+    animation: fadeUp 0.7s ease backwards;
+}
+
+.card:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.card:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.card::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: linear-gradient(
+        90deg,
+        var(--primary),
+        var(--secondary)
+    );
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 45px rgba(99, 102, 241, 0.15);
+}
+
+.card h3 {
+    font-size: 15px;
+    font-weight: 600;
+
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.card p {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 800;
+
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
+}
+
+.income p {
+    color: var(--income);
+}
+
+.expense p {
+    color: var(--expense);
+}
+
+.balance p {
+    color: var(--primary);
+}
+
+
+/* =========================
+   7. CONTENT PANELS
+========================= */
+
+.form-section,
+.transactions {
+    background: var(--surface);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    padding: 35px;
+    margin-bottom: 30px;
+
+    box-shadow: var(--shadow);
+
+    animation: fadeUp 0.8s ease;
+}
+
+h2 {
+    font-size: 23px;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================
+   8. FORM
+========================= */
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    margin-bottom: 10px;
+    color: var(--muted);
+}
+
+input,
+select {
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: rgba(248, 250, 252, 0.8);
+
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: var(--transition);
+}
+
+input:hover,
+select:hover {
+    border-color: #a5b4fc;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+
+    background: white;
+}
+
+
+/* =========================
+   9. ADD BUTTON
+========================= */
+
+.add-btn {
+    width: 100%;
+
+    padding: 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--secondary)
+    );
+
+    color: white;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.add-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(99, 102, 241, 0.3);
+}
+
+.add-btn:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   10. TRANSACTION LIST
+========================= */
+
+#transactionList {
+    margin-top: 25px;
+}
+
+.transaction {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 22px;
+
+    margin-bottom: 15px;
+
+    background: rgba(248, 250, 252, 0.8);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transition: var(--transition);
+
+    animation: fadeUp 0.4s ease;
+}
+
+.transaction:hover {
+    transform: translateX(5px);
+
+    box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+.transaction.income-item {
+    border-left: 5px solid var(--income);
+}
+
+.transaction.expense-item {
+    border-left: 5px solid var(--expense);
+}
+
+.transaction h3 {
+    font-size: 16px;
+    font-weight: 700;
+
+    margin-bottom: 8px;
+}
+
+.transaction p {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.transaction strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   11. DELETE BUTTON
+========================= */
+
+.delete-btn {
+    padding: 10px 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #fee2e2;
+    color: #dc2626;
+
+    font-weight: 600;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+    color: white;
+
+    transform: scale(1.05);
+}
+
+
+/* =========================
+   12. EMPTY STATE
+========================= */
+
+.empty {
+    padding: 45px 20px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 15px;
+
+    background: rgba(148, 163, 184, 0.05);
+
+    border: 2px dashed var(--border);
+    border-radius: 15px;
+}
+
+
+/* =========================
+   13. ERROR MESSAGE
+========================= */
+
+#errorMessage {
+    color: var(--expense);
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   14. FILTER
+========================= */
+
+#filter {
+    max-width: 250px;
+}
+
+
+/* =========================
+   15. FOOTER
+========================= */
+
+footer {
+    max-width: 1250px;
+    margin: 35px auto 0;
+
+    text-align: center;
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   16. DARK MODE
+========================= */
+
+body.dark {
+    --background: #0f172a;
+    --surface: rgba(30, 41, 59, 0.9);
+
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+
+    --border: rgba(148, 163, 184, 0.15);
+
+    background:
+        radial-gradient(circle at top left, #312e81, transparent 35%),
+        #0f172a;
+}
+
+body.dark .card,
+body.dark .form-section,
+body.dark .transactions,
+body.dark header {
+    background: var(--surface);
+}
+
+body.dark input,
+body.dark select {
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+body.dark input:focus,
+body.dark select:focus {
+    background: #273449;
+}
+
+body.dark .transaction {
+    background: rgba(15, 23, 42, 0.5);
+}
+
+body.dark .empty {
+    background: rgba(15, 23, 42, 0.3);
+}
+
+body.dark .delete-btn {
+    background: #7f1d1d;
+    color: #fecaca;
+}
+
+
+/* =========================
+   17. ANIMATIONS
+========================= */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================
+   18. TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    body {
+        padding: 20px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .balance {
+        grid-column: span 2;
+    }
+
+    .card {
+        padding: 25px;
+    }
+}
+
+
+/* =========================
+   19. MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header {
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+
+        text-align: center;
+    }
+
+    .summary {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .balance {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .form-section,
+    .transactions {
+        padding: 22px 16px;
+    }
+
+    .transaction {
+        flex-wrap: wrap;
+        padding: 17px;
+    }
+
+    .transaction strong {
+        flex: 1;
+    }
+
+    #filter {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================
+   20. ACCESSIBILITY
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

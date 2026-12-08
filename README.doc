@@ -1,0 +1,164 @@
+# Income & Expense Tracker
+
+ # Project Overview
+
+The Income & Expense Tracker is a responsive web application developed using HTML, CSS, and JavaScript. It helps users manage their personal finances by recording income and expenses, calculating their balance, and viewing transaction history.
+
+# Objectives
+
+ Track daily income and expenses.
+ Calculate total income and expenses automatically.
+ Display available balance.
+ Maintain transaction history.
+ Improve personal money management.
+
+# Features
+
+ Add income and expense transactions.
+ View total income, total expenses, and balance.
+ Delete transactions.
+ Validate user input.
+ Store transactions using localStorage.
+ Filter income and expenses.
+ Dark and light mode.
+ Responsive design for mobile, tablet, and desktop.
+ Friendly empty state when no transactions are available.
+
+# Technologies Used
+
+ HTML5
+ CSS3
+ JavaScript (ES6+)
+ DOM Manipulation
+ localStorage
+ Git
+ GitHub
+
+ # Project Structure        
+
+Income-Expense-Tracker/
+│
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+
+#  How to Run the Project
+
+ Clone the repository.
+
+1. git clone YOUR_REPOSITORY_URL
+
+2. Open the project folder in Visual Studio Code.
+
+3. Install the Live Server extension.
+
+4. Right-click "index.html".
+
+5. Select Open with Live Server.
+
+6. Start adding income and expense transactions.
+
+# Application Workflow
+
+1. Enter the transaction description.
+2. Enter the amount.
+3. Select transaction type.
+4. Choose a category.
+5. Select the date.
+6. Click Add Transaction.
+7. View updated income, expenses, and balance.
+8. Delete or filter transactions when required.
+
+# Balance Calculation
+
+Balance = Total Income - Total Expenses
+
+Example
+
+Transaction| Amount
+Salary| ₹25,000
+Grocery Shopping| ₹1,500
+Travel| ₹500
+Total Income| ₹25,000
+Total Expenses| ₹2,000
+Remaining Balance| ₹23,000
+
+# Responsive Design
+
+The application supports:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+CSS Grid, Flexbox, and Media Queries are used to provide a responsive user interface.
+
+# Data Storage
+
+The application uses browser localStorage to save transaction details.
+
+The stored transactions remain available after refreshing the browser.
+
+Data is stored locally and is not synchronized between devices.
+
+# Screenshots
+
+Add screenshots of your completed application here.
+
+Dashboard
+
+"Dashboard" (screenshots/dashboard.png)
+
+Transaction History
+
+"Transaction History" (screenshots/transactions.png)
+
+# Concepts Learned
+
+- Semantic HTML
+- CSS Grid and Flexbox
+- Responsive Web Design
+- JavaScript Variables and Functions
+- Arrays and Objects
+- DOM Manipulation
+- Event Handling
+- Array Methods
+- ES6+ Features
+- Form Validation
+- localStorage
+- Git and GitHub
+
+# Future Enhancements
+
+- Edit transactions.
+- Category-wise expense charts.
+- Export transactions to CSV.
+- Monthly financial reports.
+- Currency conversion.
+- Cloud-based data storage.
+
+# AI Assistance
+
+AI tools were used for project ideas, code explanations, debugging assistance, and documentation support.
+
+The project was developed as a learning exercise, and the code is being reviewed and understood as part of the implementation.
+
+Author
+
+Abinaya
+
+Milestone Project 1 – Income & Expense Tracker
+
+ License
+
+This project is developed for educational purposes.
+
+
+Thank you for visiting my project!
+
+sample output:
+![alt text](image.png)
+
+![alt text](image-1.png)
